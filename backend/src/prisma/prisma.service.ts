@@ -35,6 +35,10 @@ export class PrismaService
         // utf8mb4 para bater com ?charset=utf8mb4 do SQLAlchemy.
         charset: 'utf8mb4',
         connectionLimit: 10,
+        // MySQL 8.4 usa caching_sha2_password: sem TLS, o driver precisa buscar a
+        // chave RSA do servidor. Sem isso, a conexao falha quando o MySQL reinicia e
+        // perde o cache de autenticacao. Aceitavel so porque a rede Docker e interna.
+        allowPublicKeyRetrieval: true,
         // Datas: o banco guarda DATETIME sem timezone e o Python grava UTC.
         // Forcamos UTC para nao deslocar included_at/paid_at/deleted_at.
         timezone: 'Z',
